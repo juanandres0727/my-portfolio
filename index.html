@@ -12,19 +12,21 @@
         <h1>Juan Ocampo</h1>
         <p class="subtitle">Backend Developer & CS student</p>
       </div>
-      <div class="theme-toggle">
-        <label class="toggle-label">
-          <span class="toggle-text">Light</span>
-          <input type="checkbox" id="theme-switch">
-          <span class="toggle-slider"></span>
-          <span class="toggle-text">Dark</span>
-        </label>
+
+      <div class="theme-toggle-wrapper">
+        <button id="theme-switch" class="theme-switch" aria-label="Toggle Dark Mode">
+          <!-- Sun Icon -->
+          <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <!-- Moon Icon -->
+          <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
       </div>
+
       <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="about.html">About Me</a>
-        <a href="juan_cv.pdf" class="download-btn" download>Download Resume</a>
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="about.html" class="nav-link">About Me</a>
+        <a href="juan_cv.pdf" class="btn btn-primary" download>Download Resume</a>
       </nav>
       <div class="sidebar-social">
         <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub" class="social-btn">
@@ -35,13 +37,14 @@
         </a>
       </div>
     </aside>
-    <main class="main-content">
+    <main class="main-content fade-in">
       <section class="bio">
         <p>
-            Welcome to my website !
-            I am a senior in Computer Science major (Business minor) at Rutgers University.<br>
+            <strong>Welcome to my website!</strong><br><br>
+            I am a senior Computer Science major (Business minor) at Rutgers University.
             Excited to apply my knowledge and work on great projects.
         </p>
+        <a href="projects.html" class="btn btn-primary" style="margin-top: 20px;">View My Work</a>
       </section>
     </main>
   </div>
@@ -55,32 +58,23 @@
 </body>
 <script>
 // Theme toggle logic
-//TODO Swtich color on every single page
 const switcher = document.getElementById('theme-switch');
 const root = document.documentElement;
 
-function setTheme(dark) {
-  if (dark) {
-    root.setAttribute('data-theme', 'dark');
-    localStorage.setItem('theme', 'dark');
-  } else {
-    root.setAttribute('data-theme', 'light');
-    localStorage.setItem('theme', 'light');
-  }
+// Function to toggle theme
+function toggleTheme() {
+  const currentTheme = root.getAttribute('data-theme');
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+  root.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
 }
 
-switcher.addEventListener('change', (e) => {
-  setTheme(e.target.checked);
-});
+// Event listener
+switcher.addEventListener('click', toggleTheme);
 
-// On load, set theme from localStorage
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'light') {
-  switcher.checked = false;
-  setTheme(false);
-} else {
-  switcher.checked = true;
-  setTheme(true);
-}
+// Initialize
+const savedTheme = localStorage.getItem('theme') || 'dark'; // Default to dark
+root.setAttribute('data-theme', savedTheme);
 </script>
 </html>
